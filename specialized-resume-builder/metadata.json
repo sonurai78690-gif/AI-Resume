@@ -1,0 +1,6 @@
+{
+  "name": "Specialized Resume Builder",
+  "description": "An elegant resume builder featuring design-specific templates, real-time responsive formatting, drag-and-drop customization, cloud auto-save, PDF download capabilities, and AI assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

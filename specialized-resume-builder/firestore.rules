@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all default deny for all collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for validating operations
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Strict validation for the Resume structure
+    function isValidResume(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.userId is string && data.userId.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.templateId is string && data.templateId.size() <= 64
+        && data.themeColor is string && data.themeColor.size() <= 64
+        && (data.layoutOrder is list)
+        && (data.personalInfo is map)
+        && (data.experience is list)
+        && (data.education is list)
+        && (data.skills is list)
+        && (data.projects is list);
+    }
+
+    // Strict validation for the ResumeVersion structure
+    function isValidVersion(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.resumeId is string && data.resumeId.size() <= 128
+        && data.versionNumber is int
+        && data.note is string && data.note.size() <= 1000
+        && data.title is string && data.title.size() <= 200
+        && data.templateId is string && data.templateId.size() <= 64
+        && data.themeColor is string && data.themeColor.size() <= 64
+        && (data.layoutOrder is list)
+        && (data.personalInfo is map)
+        && (data.experience is list)
+        && (data.education is list)
+        && (data.skills is list)
+        && (data.projects is list);
+    }
+
+    // Rules for primary resumes collection
+    match /resumes/{resumeId} {
+      allow create: if isSignedIn()
+        && isValidId(resumeId)
+        && isValidResume(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow update: if isSignedIn()
+        && isValidResume(incoming())
+        && existing().userId == request.auth.uid
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+
+      // Subcollection for version snapshots
+      match /versions/{versionId} {
+        allow create: if isSignedIn()
+          && isValidId(versionId)
+          && isValidVersion(incoming())
+          && incoming().resumeId == resumeId
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/resumes/$(resumeId)).data.userId == request.auth.uid;
+
+        allow get: if isSignedIn()
+          && get(/databases/$(database)/documents/resumes/$(resumeId)).data.userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && get(/databases/$(database)/documents/resumes/$(resumeId)).data.userId == request.auth.uid;
+
+        allow update: if false; // Versions are read-only backups once created
+
+        allow delete: if isSignedIn()
+          && get(/databases/$(database)/documents/resumes/$(resumeId)).data.userId == request.auth.uid;
+      }
+    }
+  }
+}

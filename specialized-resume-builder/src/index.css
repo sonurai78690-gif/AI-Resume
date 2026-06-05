@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Libre Baskerville", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-blue: #0f71db;
+  --color-brand-blue-dark: #0a4fa0;
+  --color-brand-mint: #00f5ab;
+  --color-brand-mint-dark: #00bd83;
+}
+
+/* Base resets & customized system settings */
+body {
+  background-color: #fcfbfa; /* Warm bone white / high-end paper white */
+  color: #1c1917; /* Slate charcoal, warmer and more elegant than sterile gray */
+}
+
+/* Custom Scrollbars: Sleek thin slate borders and thumb */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1; /* warm stone thumb */
+  border-radius: 0px; /* sharp editorial corners */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* Custom Editorial Theme specific utility patterns */
+.editorial-grid {
+  background-image: 
+    linear-gradient(#f4f4f0 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #f4f4f0 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.editorial-button {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-button:hover {
+  transform: translateY(-0.5px);
+}
+
+/* Hardened PRINT SYSTEM MEDIA OVERRIDES for pixel-perfect standard vector PDF exports */
+@media print {
+  body {
+    background-color: white !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  /* Hide the editor controls, buttons, toolbars, and selectors */
+  #main-application-header,
+  #editor-container,
+  #editor-sidebar,
+  #cloud-and-versions-panel,
+  .print\:hidden,
+  button,
+  input,
+  textarea {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Expand preview canvas to take the full standard size */
+  #resume-preview-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #resume-print-area {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Prevent text headers / experience listings from getting bisected by end-of-page heights */
+  .page-break-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+/* Custom base styles for dark mode */
+.dark body {
+  background-color: #030712 !important; /* slate-950 */
+  color: #f9fafb !important;
+}
+
+/* Sidebar and Header overrides in dark mode */
+.dark aside {
+  background-color: #0f172a !important; /* slate-900 */
+  border-color: #1e293b !important; /* slate-800 */
+}
+
+.dark header {
+  background-color: #071f3a !important; /* deep brand royal blue */
+  border-color: #113a69 !important; /* custom coordinating blue borders */
+}
+
+.dark header h1, .dark header span {
+  color: #ffffff !important;
+}
+
+.dark header p {
+  color: #94a3b8 !important;
+}
+
+/* Workspace main content and preview backgrounds */
+.dark main {
+  background-color: #030712 !important; /* dark slate-950 */
+}
+
+/* Header area on top of live preview */
+.dark main > div:first-child {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+.dark main > div:first-child span {
+  color: #9ca3af !important;
+}
+
+/* Form block cards */
+.dark aside div[id^="form-"], .dark aside div.bg-white {
+  background-color: #1e293b !important; /* slate-800 */
+  border-color: #334155 !important; /* slate-700 */
+}
+
+.dark aside button {
+  color: #e2e8f0 !important;
+}
+
+.dark aside button svg {
+  color: #94a3b8 !important;
+}
+
+.dark aside select,
+.dark aside input,
+.dark aside textarea {
+  background-color: #0f172a !important; /* slate-900 inside editor */
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+.dark aside input:focus,
+.dark aside textarea:focus {
+  border-color: #00f5ab !important; /* brand-mint outline */
+  outline-color: #00f5ab !important;
+}
+
+/* Tab item buttons inside aside */
+.dark aside div.grid > button {
+  border-color: transparent !important;
+  color: #94a3b8 !important;
+}
+
+.dark aside div.grid > button:hover {
+  color: #f1f5f9 !important;
+}
+
+/* Inner child blocks of work history / projects / education */
+.dark div.space-y-4 > div[key] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Inner block containers (slate-50/50 and border-slate-100/200) */
+.dark .bg-slate-50\/50 {
+  background-color: #151e2e !important;
+  border-color: #1e293b !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #151e2e !important;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-900 {
+  color: #ffffff !important;
+}
+
+/* Reordering guide container */
+.dark aside div.bg-slate-50\/70 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.dark aside div.bg-slate-50\/70 span {
+  color: #cbd5e1 !important;
+}
+
+/* Specific elements inside re-order blocks */
+.dark aside div.cursor-grab {
+  background-color: #151e2e !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+.dark aside div.cursor-grab:hover {
+  border-color: #3b82f6 !important;
+}
+
+.dark aside div.cursor-grab div.bg-slate-50 {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+/* Profile sync banner card */
+.dark aside div.bg-white {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Skill tags lists */
+.dark aside span.bg-slate-200 {
+  background-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark aside span.bg-slate-200:hover {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* Style presets buttons */
+.dark aside div.grid > button.bg-white {
+  background-color: #151e2e !important;
+  border-color: #334155 !important;
+}
+
+.dark aside div.grid > button.bg-white:hover {
+  border-color: #64748b !important;
+}
+
+.dark aside div.grid > button.border-slate-900 {
+  border-color: #ffffff !important;
+  background-color: #1e293b !important;
+}
+
+/* Accent color container box */
+.dark aside div.grid.bg-slate-50 {
+  background-color: #151e2e !important;
+  border-color: #334155 !important;
+}
+
+/* Zoom adjust container */
+.dark aside div.flex.bg-white {
+  background-color: #151e2e !important;
+  border-color: #334155 !important;
+}
+
+/* Zoom details */
+.dark aside div.flex.bg-white span {
+  color: #e2e8f0 !important;
+}
+
+.dark aside div.flex.bg-white button {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark aside div.flex.bg-white button:hover {
+  background-color: #475569 !important;
+}
+
+/* Tips box guidelines */
+.dark aside div.bg-slate-50.p-3\.5 {
+  background-color: #151e2e !important;
+  border-color: #334155 !important;
+}
+
+.dark aside div.bg-slate-50.p-3\.5 strong {
+  color: #ffffff !important;
+}
+
+/* Backup and revision inputs */
+.dark aside div.bg-white.p-4 {
+  background-color: #151e2e !important;
+  border-color: #312e81 !important; /* deep indigo */
+}
+
+.dark aside div.bg-white.p-4 span {
+  color: #c7d2fe !important;
+}
+
+/* AI Panel box and polisher details */
+.dark aside div.from-indigo-50\/50 {
+  background-image: linear-gradient(to bottom right, #051a30, #003a27) !important;
+  border-color: #007352 !important;
+}
+
+.dark aside div.from-indigo-50\/50 span {
+  color: #ccfbf1 !important;
+}
+
+.dark aside div.from-indigo-50\/50 p {
+  color: #99f6e4 !important;
+}
+
+.dark aside div.bg-slate-50.p-3\.5 > div.whitespace-pre-wrap {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+/* Document search selectors dropdown list and modal elements */
+.dark div.absolute.right-0.bg-white {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+.dark div.absolute.right-0.bg-white button {
+  color: #f1f5f9 !important;
+}
+
+.dark div.absolute.right-0.bg-white button:hover {
+  color: #00f5ab !important;
+}
+
+.dark div.absolute.right-0.bg-white div.border-b {
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+.dark div.absolute.right-0.bg-white div.flex:hover {
+  background-color: #1e293b !important;
+}
+
+/* KEEP the printable resume sheet looking perfect as white for exact vector similarity */
+.dark #resume-a4-sheet,
+.dark #resume-print-area {
+  background-color: #ffffff !important;
+  color: #1c1917 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+

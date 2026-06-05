@@ -1,0 +1,9 @@
+{
+  "apiKey": "placeholder_key_until_initialized",
+  "authDomain": "placeholder-applet.firebaseapp.com",
+  "projectId": "placeholder-applet",
+  "storageBucket": "placeholder-applet.appspot.com",
+  "messagingSenderId": "0000000000",
+  "appId": "1:0000000000:web:0000000000",
+  "firestoreDatabaseId": "(default)"
+}

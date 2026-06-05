@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Resume": {
+      "title": "Resume",
+      "description": "Main resume document stored per user with full details and customized layout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the resume"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user identifier"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the resume"
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Selected visual design template ID"
+        },
+        "themeColor": {
+          "type": "string",
+          "description": "Custom accent color code"
+        },
+        "layoutOrder": {
+          "type": "array",
+          "description": "Array of section names defining drag-and-drop order"
+        },
+        "personalInfo": {
+          "type": "object",
+          "description": "Contact and basic visual details"
+        },
+        "experience": {
+          "type": "array",
+          "description": "Professional experience blocks"
+        },
+        "education": {
+          "type": "array",
+          "description": "Education details blocks"
+        },
+        "skills": {
+          "type": "array",
+          "description": "Skill string arrays"
+        },
+        "projects": {
+          "type": "array",
+          "description": "Notable projects list"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of document creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last modification"
+        }
+      },
+      "required": ["id", "userId", "title", "templateId", "themeColor"]
+    },
+    "ResumeVersion": {
+      "title": "ResumeVersion",
+      "description": "A check-pointed historical version of a resume.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the version"
+        },
+        "resumeId": {
+          "type": "string",
+          "description": "Reference parent resume ID"
+        },
+        "versionNumber": {
+          "type": "integer",
+          "description": "Sequential integer increment"
+        },
+        "note": {
+          "type": "string",
+          "description": "Manual note or auto-save marker"
+        },
+        "title": {
+          "type": "string",
+          "description": "Resume title at this version"
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Visual layout template ID"
+        },
+        "themeColor": {
+          "type": "string",
+          "description": "Accent theme color"
+        },
+        "layoutOrder": {
+          "type": "array",
+          "description": "Section layout order"
+        },
+        "personalInfo": {
+          "type": "object",
+          "description": "Personal details at checkpoint"
+        },
+        "experience": {
+          "type": "array",
+          "description": "Employment logs at checkpoint"
+        },
+        "education": {
+          "type": "array",
+          "description": "Academics at checkpoint"
+        },
+        "skills": {
+          "type": "array",
+          "description": "Skills list"
+        },
+        "projects": {
+          "type": "array",
+          "description": "Projects list"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp of version"
+        }
+      },
+      "required": ["id", "resumeId", "versionNumber", "title", "templateId", "themeColor"]
+    }
+  },
+  "firestore": {
+    "/resumes/{resumeId}": {
+      "schema": "Resume",
+      "description": "The user's list of designs"
+    },
+    "/resumes/{resumeId}/versions/{versionId}": {
+      "schema": "ResumeVersion",
+      "description": "Archived versions for recovery and comparisons"
+    }
+  }
+}
